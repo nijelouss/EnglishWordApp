@@ -283,14 +283,17 @@ class DatabaseHelper {
     String email,
     String password,
     String securityQuestion,
-    String securityAnswer,
-  ) async {
+    String securityAnswer, {
+    String? userName,
+  }) async {
     try {
       final db = await instance.database;
       final newUserId = await db.insert(
         'Users',
         {
-          'UserName': email.split('@').first,
+          'UserName': (userName != null && userName.trim().isNotEmpty)
+              ? userName.trim()
+              : email.split('@').first,
           'Email': email,
           'PasswordHash': _hashPassword(email, password),
           'SecurityQuestion': securityQuestion,
@@ -413,20 +416,42 @@ class DatabaseHelper {
     }
   }
 
-  /// Başarılı girişte [UserID] döner, hatalı kimlik bilgisinde [null] döner.
-  Future<int?> loginUser(String email, String password) async {
+  /// E-posta veya kullanıcı adıyla giriş. Başarıda [userId, userName] döner.
+  Future<({int userId, String userName})?> loginUser(
+    String emailOrUsername,
+    String password,
+  ) async {
     try {
       final db = await instance.database;
+
+      // '@' varsa direkt email ile ara; yoksa UserName ile email'i bul
+      String email;
+      if (emailOrUsername.contains('@')) {
+        email = emailOrUsername;
+      } else {
+        final nameRows = await db.query(
+          'Users',
+          columns: ['Email'],
+          where: 'UserName = ?',
+          whereArgs: [emailOrUsername.trim()],
+          limit: 1,
+        );
+        if (nameRows.isEmpty) return null;
+        email = nameRows.first['Email'] as String;
+      }
+
       final rows = await db.query(
         'Users',
-        columns: ['UserID'],
-        // Parametreli sorgu: sqflite whereArgs her zaman escape eder → SQL Injection yok.
+        columns: ['UserID', 'UserName'],
         where: 'Email = ? AND PasswordHash = ?',
         whereArgs: [email, _hashPassword(email, password)],
         limit: 1,
       );
       if (rows.isEmpty) return null;
-      return rows.first['UserID'] as int;
+      return (
+        userId: rows.first['UserID'] as int,
+        userName: rows.first['UserName'] as String,
+      );
     } catch (_) {
       return null;
     }

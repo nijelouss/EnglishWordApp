@@ -116,10 +116,10 @@ flutter_launcher_icons:
 # Değiştirdikten sonra: dart run flutter_native_splash:create
 flutter_native_splash:
   color: "#6750A4"
-  color_dark: "#1C1B1F"
+  color_dark: "#381E72"
   image: "assets/icon/engame_icon.png"
   image_dark: "assets/icon/engame_icon.png"
   android_12:
     color: "#6750A4"
-    color_dark: "#1C1B1F"
+    color_dark: "#381E72"
     image: "assets/icon/engame_icon.png"

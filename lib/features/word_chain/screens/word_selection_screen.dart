@@ -67,10 +67,18 @@ class _WordSelectionScreenState extends State<WordSelectionScreen> {
       );
 
     } on GeminiException catch (e) {
-      final msg = e.message.contains('quota')
-          ? 'API kotası aşıldı, birkaç dakika bekleyip tekrar deneyin'
-          : 'Hikaye oluşturulamadı, tekrar deneyin';
-      messenger.showSnackBar(SnackBar(content: Text(msg)));
+      debugPrint('[WordSelection] GeminiException: ${e.message}');
+      final String msg;
+      if (e.message.contains('quota') || e.message.contains('RESOURCE_EXHAUSTED')) {
+        msg = 'API kotası aşıldı, birkaç dakika bekleyip tekrar deneyin';
+      } else {
+        final detail = e.message.length > 120 ? '${e.message.substring(0, 120)}…' : e.message;
+        msg = 'Hata: $detail';
+      }
+      messenger.showSnackBar(SnackBar(
+        content: Text(msg),
+        duration: const Duration(seconds: 8),
+      ));
     } on ImageDownloadException catch (_) {
       messenger.showSnackBar(
         const SnackBar(content: Text('Görsel indirilemedi ama hikaye kaydedildi')),
@@ -83,9 +91,14 @@ class _WordSelectionScreenState extends State<WordSelectionScreen> {
       messenger.showSnackBar(
         const SnackBar(content: Text('İstek zaman aşımına uğradı')),
       );
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('[WordSelection] Beklenmeyen hata: ${e.runtimeType}: $e');
+      debugPrint('[WordSelection] Stack: $st');
       messenger.showSnackBar(
-        const SnackBar(content: Text('Beklenmeyen bir hata oluştu')),
+        SnackBar(
+          content: Text('Beklenmeyen hata: ${e.runtimeType}'),
+          duration: const Duration(seconds: 6),
+        ),
       );
     } finally {
       if (mounted) setState(() => _isGenerating = false);

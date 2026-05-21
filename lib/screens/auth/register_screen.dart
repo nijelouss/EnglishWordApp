@@ -12,6 +12,7 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
+  final _userNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
@@ -29,6 +30,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   void dispose() {
+    _userNameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
@@ -59,6 +61,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
             ),
             const SizedBox(height: 32),
+            TextField(
+              controller: _userNameController,
+              decoration: const InputDecoration(
+                labelText: 'Kullanıcı Adı',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 16),
             TextField(
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
@@ -113,7 +123,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 final confirmPassword = _confirmPasswordController.text;
                 final answer = _securityAnswerController.text.trim();
 
-                if (email.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
+                final userName = _userNameController.text.trim();
+                if (userName.isEmpty || email.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Lütfen tüm alanları doldurun')),
                   );
@@ -149,6 +160,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   password,
                   _selectedQuestion!,
                   answer.toLowerCase(),
+                  userName: userName,
                 );
 
                 if (!context.mounted) return;
