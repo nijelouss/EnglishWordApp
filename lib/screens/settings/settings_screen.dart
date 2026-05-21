@@ -14,6 +14,8 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  static const _logoutLabel = 'Çıkış Yap';
+
   final _dailyCountController = TextEditingController();
   bool _notificationsEnabled = false;
 
@@ -60,6 +62,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         const SnackBar(content: Text('Kayıt sırasında hata oluştu')),
       );
     }
+  }
+
+  String? _validatePasswordChange(String old, String newPass, String conf) {
+    if (old.isEmpty || newPass.isEmpty || conf.isEmpty) return 'Tüm alanları doldurun';
+    if (newPass.length < 6) return 'Yeni şifre en az 6 karakter olmalı';
+    if (newPass != conf) return 'Yeni şifreler eşleşmiyor';
+    return null;
   }
 
   // ── Şifre Değiştir Dialog ────────────────────────────────────────
@@ -139,24 +148,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 final newPass  = newCtrl.text.trim();
                 final confPass = confirmCtrl.text.trim();
 
-                if (oldPass.isEmpty || newPass.isEmpty || confPass.isEmpty) {
+                final error = _validatePasswordChange(oldPass, newPass, confPass);
+                if (error != null) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text('Tüm alanları doldurun')),
-                  );
-                  return;
-                }
-                if (newPass.length < 6) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text('Yeni şifre en az 6 karakter olmalı')),
-                  );
-                  return;
-                }
-                if (newPass != confPass) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text('Yeni şifreler eşleşmiyor')),
+                    SnackBar(content: Text(error)),
                   );
                   return;
                 }
@@ -186,7 +181,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Çıkış Yap'),
+        title: const Text(_logoutLabel),
         content: const Text('Hesabından çıkmak istediğine emin misin?'),
         actions: [
           TextButton(
@@ -202,7 +197,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 (route) => false,
               );
             },
-            child: const Text('Çıkış Yap'),
+            child: const Text(_logoutLabel),
           ),
         ],
       ),
@@ -353,7 +348,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ListTile(
                     leading:
                         Icon(Icons.logout, color: cs.error),
-                    title: Text('Çıkış Yap',
+                    title: Text(_logoutLabel,
                         style: TextStyle(color: cs.error)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: _showLogoutDialog,

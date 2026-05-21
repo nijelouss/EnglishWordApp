@@ -31,13 +31,13 @@ class GeminiService {
           'image_prompt': data['image_prompt'] as String?,
         };
       } catch (_) {
-        throw GeminiException('Demo içerik yüklenemedi');
+        throw const GeminiException('Demo içerik yüklenemedi');
       }
     }
 
     final apiKey = AppConfig.groqApiKey;
     if (apiKey.isEmpty) {
-      throw GeminiException('GROQ_API_KEY .env dosyasında tanımlı değil');
+      throw const GeminiException('GROQ_API_KEY .env dosyasında tanımlı değil');
     }
     debugPrint('[StoryService] $_model | Key: ${apiKey.substring(0, 8)}...');
 
@@ -82,7 +82,7 @@ class GeminiService {
 
     if (text == null || text.isEmpty) {
       debugPrint('[StoryService] Boş yanıt: ${httpResponse.body}');
-      throw GeminiException('Boş yanıt alındı');
+      throw const GeminiException('Boş yanıt alındı');
     }
 
     debugPrint('[StoryService] Ham yanıt (ilk 200 kr): ${text.length > 200 ? text.substring(0, 200) : text}');
@@ -127,7 +127,7 @@ class GeminiService {
             .timeout(timeout);
       } on TimeoutException {
         debugPrint('[StoryService] Deneme $attempt timeout');
-        if (attempt == 2) throw TimeoutAppException('İstek zaman aşımına uğradı');
+        if (attempt == 2) throw const TimeoutAppException('İstek zaman aşımına uğradı');
       } on SocketException catch (e) {
         debugPrint('[StoryService] SocketException: $e');
         throw NetworkException('Ağ bağlantısı hatası: $e');
@@ -138,7 +138,7 @@ class GeminiService {
         throw GeminiException('${e.runtimeType}: $e');
       }
     }
-    throw TimeoutAppException('İstek zaman aşımına uğradı');
+    throw const TimeoutAppException('İstek zaman aşımına uğradı');
   }
 
   String _buildPrompt(List<String> words, String displayMode) {

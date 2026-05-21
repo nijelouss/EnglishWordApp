@@ -105,8 +105,107 @@ class _WordSelectionScreenState extends State<WordSelectionScreen> {
     }
   }
 
+  Widget _buildGenerateButton() {
+    final canGenerate = !_isGenerating &&
+        _selectedIds.length >= 3 &&
+        _selectedIds.length <= 7;
+    final child = _isGenerating
+        ? const SizedBox(
+            height: 20,
+            width: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : const Text('Hikaye Oluştur');
+    return ElevatedButton(
+      onPressed: canGenerate ? _generateStory : null,
+      child: child,
+    );
+  }
+
+  Widget _buildWordCard(int index) {
+    final word = _words[index];
+    final id = word['WordID'] as int;
+    final isSelected = _selectedIds.contains(id);
+    final cs = Theme.of(context).colorScheme;
+    final tt = Theme.of(context).textTheme;
+
+    String title;
+    String? subtitle;
+    switch (_displayMode) {
+      case 'EN':
+        title = word['EngWordName'] as String;
+        subtitle = null;
+      case 'TR':
+        title = word['TurWordName'] as String;
+        subtitle = null;
+      default:
+        title = word['EngWordName'] as String;
+        subtitle = word['TurWordName'] as String;
+    }
+
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: isSelected ? cs.primaryContainer : cs.surface,
+        foregroundColor:
+            isSelected ? cs.onPrimaryContainer : cs.onSurface,
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: isSelected
+              ? BorderSide.none
+              : BorderSide(color: cs.outline),
+        ),
+        elevation: isSelected ? 2 : 0,
+      ),
+      onPressed: () => setState(() {
+        if (isSelected) {
+          _selectedIds.remove(id);
+        } else {
+          _selectedIds.add(id);
+        }
+      }),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: tt.bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    style: tt.bodySmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (isSelected) ...[
+            const SizedBox(width: 4),
+            Icon(Icons.check_circle, size: 16,
+                color: cs.onPrimaryContainer),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    final count = _selectedIds.length;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Kelime Seç'),
@@ -125,57 +224,51 @@ class _WordSelectionScreenState extends State<WordSelectionScreen> {
           : Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: DropdownButton<String>(
-                    value: _displayMode,
-                    onChanged: (val) => setState(() => _displayMode = val!),
-                    items: ['EN', 'TR', 'EN+TR'].map((mode) =>
-                      DropdownMenuItem(value: mode, child: Text(mode)),
-                    ).toList(),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: Row(
+                    children: [
+                      DropdownButton<String>(
+                        value: _displayMode,
+                        onChanged: (val) =>
+                            setState(() => _displayMode = val!),
+                        items: ['EN', 'TR', 'EN+TR']
+                            .map((m) => DropdownMenuItem(
+                                value: m, child: Text(m)))
+                            .toList(),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '$count / 7 seçildi',
+                        style: tt.bodySmall?.copyWith(
+                          color: (count >= 3 && count <= 7)
+                              ? cs.primary
+                              : cs.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 Expanded(
-                  child: ListView.builder(
+                  child: GridView.builder(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 4),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 8,
+                      crossAxisSpacing: 8,
+                      childAspectRatio: 2.6,
+                    ),
                     itemCount: _words.length,
-                    itemBuilder: (context, index) {
-                      final word = _words[index];
-                      final id = word['WordID'] as int;
-
-                      return CheckboxListTile(
-                        value: _selectedIds.contains(id),
-                        onChanged: (val) {
-                          setState(() {
-                            if (_selectedIds.contains(id)) {
-                              _selectedIds.remove(id);
-                            } else {
-                              _selectedIds.add(id);
-                            }
-                          });
-                        },
-                        title: Text(word['EngWordName']),
-                        subtitle: Text(word['TurWordName']),
-                      );
-                    },
+                    itemBuilder: (_, index) => _buildWordCard(index),
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: SizedBox(
                     width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: _isGenerating
-                          ? null
-                          : _selectedIds.length >= 3 && _selectedIds.length <= 7
-                              ? _generateStory
-                              : null,
-                      child: _isGenerating
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text('Hikaye Oluştur'),
-                    ),
+                    child: _buildGenerateButton(),
                   ),
                 ),
               ],

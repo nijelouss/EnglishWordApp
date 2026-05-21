@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:english_word_app/database/database_helper.dart';
 import 'package:english_word_app/core/engame_logo.dart';
+import 'package:english_word_app/core/auth_background.dart';
 
 enum _ResetStage { username, question, newPassword }
 
@@ -112,9 +113,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Şifremi Unuttum')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
+      body: Stack(
+        children: [
+          const AuthBackground(),
+          SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 32),
@@ -191,8 +195,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 child: const Text('Şifreyi Sıfırla'),
               ),
             ],
-          ],
+            ],
+          ),
         ),
+        ],
       ),
     );
   }

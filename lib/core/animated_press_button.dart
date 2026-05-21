@@ -56,9 +56,7 @@ class _AnimatedPressButtonState extends State<AnimatedPressButton>
   void _onTapUp(TapUpDetails _) => _controller.reverse();
   void _onTapCancel() => _controller.reverse();
 
-  void _onTap() {
-    if (widget.onPressed != null) widget.onPressed!();
-  }
+  void _onTap() => widget.onPressed?.call();
 
   @override
   Widget build(BuildContext context) {

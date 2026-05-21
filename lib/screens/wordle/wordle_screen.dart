@@ -161,6 +161,38 @@ class _WordleScreenState extends State<WordleScreen> {
     }
   }
 
+  Widget _buildCell(int index, ColorScheme cs) {
+    final row = index ~/ 5;
+    final col = index % 5;
+
+    String letter = '';
+    if (_guesses[row].isNotEmpty) {
+      letter = _guesses[row][col];
+    } else if (row == _currentAttempt && !_isGameOver) {
+      final typed = _controller.text.toUpperCase();
+      if (col < typed.length) letter = typed[col];
+    }
+
+    final isSubmitted = row < _results.length;
+    final borderColor = row == _currentAttempt && !_isGameOver ? cs.primary : cs.outline;
+
+    return Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: _getCellColor(row, col),
+        border: isSubmitted ? null : Border.all(color: borderColor),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        letter,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: _getCellTextColor(row, col),
+            ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -185,41 +217,7 @@ class _WordleScreenState extends State<WordleScreen> {
                       crossAxisSpacing: 8,
                     ),
                     itemCount: 30,
-                    itemBuilder: (context, index) {
-                      final row = index ~/ 5;
-                      final col = index % 5;
-
-                      String letter = '';
-                      if (_guesses[row].isNotEmpty) {
-                        letter = _guesses[row][col];
-                      } else if (row == _currentAttempt && !_isGameOver) {
-                        final typed = _controller.text.toUpperCase();
-                        if (col < typed.length) letter = typed[col];
-                      }
-
-                      final isSubmitted = row < _results.length;
-                      final bgColor = _getCellColor(row, col);
-                      final textColor = _getCellTextColor(row, col);
-                      final borderColor = row == _currentAttempt && !_isGameOver
-                          ? cs.primary
-                          : cs.outline;
-
-                      return Container(
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: bgColor,
-                          border: isSubmitted ? null : Border.all(color: borderColor),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          letter,
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: textColor,
-                              ),
-                        ),
-                      );
-                    },
+                    itemBuilder: (context, index) => _buildCell(index, cs),
                   ),
                   const SizedBox(height: 24),
                   if (!_isGameOver) ...[

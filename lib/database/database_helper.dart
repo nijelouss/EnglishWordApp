@@ -13,6 +13,10 @@ class DatabaseHelper {
   // Anahtar = doğru cevap verilen andaki LeitnerLevel.
   // Değer   = bir sonraki testin kaç gün sonra yapılacağı.
   // Level 6 doğru → kelime öğrenildi (IsLearned=1); 365 gün kayıt amaçlı saklanır.
+  static const _whereUserName = 'UserName = ?';
+  static const _whereUserId   = 'UserID = ?';
+  static const _whereWordId   = 'WordID = ?';
+
   static const Map<int, int> _reviewIntervals = {
     1: 1,    // 1. başarılı biliş  → 1 gün sonra
     2: 7,    // 2. başarılı biliş  → 1 hafta sonra
@@ -314,7 +318,7 @@ class DatabaseHelper {
       final rows = await db.query(
         'Users',
         columns: ['SecurityQuestion'],
-        where: 'UserName = ?',
+        where: _whereUserName,
         whereArgs: [userName],
         limit: 1,
       );
@@ -331,7 +335,7 @@ class DatabaseHelper {
       final rows = await db.query(
         'Users',
         columns: ['SecurityAnswer'],
-        where: 'UserName = ?',
+        where: _whereUserName,
         whereArgs: [userName],
         limit: 1,
       );
@@ -350,7 +354,7 @@ class DatabaseHelper {
       final rows = await db.query(
         'Users',
         columns: ['Email'],
-        where: 'UserName = ?',
+        where: _whereUserName,
         whereArgs: [userName],
         limit: 1,
       );
@@ -359,7 +363,7 @@ class DatabaseHelper {
       await db.update(
         'Users',
         {'PasswordHash': _hashPassword(email, newPassword)},
-        where: 'UserName = ?',
+        where: _whereUserName,
         whereArgs: [userName],
       );
       return true;
@@ -377,7 +381,7 @@ class DatabaseHelper {
       final rows = await db.query(
         'Users',
         columns: ['Email', 'PasswordHash'],
-        where: 'UserID = ?',
+        where: _whereUserId,
         whereArgs: [userId],
         limit: 1,
       );
@@ -388,7 +392,7 @@ class DatabaseHelper {
       await db.update(
         'Users',
         {'PasswordHash': _hashPassword(email, newPassword)},
-        where: 'UserID = ?',
+        where: _whereUserId,
         whereArgs: [userId],
       );
       return true;
@@ -406,7 +410,7 @@ class DatabaseHelper {
         await txn.delete('Stories');
         await txn.delete(
           'Folders',
-          where: 'UserID = ?',
+          where: _whereUserId,
           whereArgs: [userId],
         );
       });
@@ -432,7 +436,7 @@ class DatabaseHelper {
         final nameRows = await db.query(
           'Users',
           columns: ['Email'],
-          where: 'UserName = ?',
+          where: _whereUserName,
           whereArgs: [emailOrUsername.trim()],
           limit: 1,
         );
@@ -479,7 +483,7 @@ class DatabaseHelper {
       final db = await instance.database;
       return await db.query(
         'Folders',
-        where: 'UserID = ?',
+        where: _whereUserId,
         whereArgs: [userId],
         orderBy: 'CreatedAt DESC',
       );
@@ -594,7 +598,7 @@ class DatabaseHelper {
       final userRow = await db.query(
         'Users',
         columns: ['DailyWordLimit'],
-        where: 'UserID = ?',
+        where: _whereUserId,
         whereArgs: [userId],
         limit: 1,
       );
@@ -667,7 +671,7 @@ class DatabaseHelper {
             'NextReviewDate': nextDate,
             'LastReviewedDate': todayStr,
           },
-          where: 'WordID = ?',
+          where: _whereWordId,
           whereArgs: [wordId],
         );
         return true;
@@ -677,7 +681,7 @@ class DatabaseHelper {
       final rows = await db.query(
         'Words',
         columns: ['LeitnerLevel'],
-        where: 'WordID = ?',
+        where: _whereWordId,
         whereArgs: [wordId],
         limit: 1,
       );
@@ -697,7 +701,7 @@ class DatabaseHelper {
             'NextReviewDate': nextDate,   // 365 gün → kayıt amaçlı, sorguya girmez
             'LastReviewedDate': todayStr,
           },
-          where: 'WordID = ?',
+          where: _whereWordId,
           whereArgs: [wordId],
         );
       } else {
@@ -709,7 +713,7 @@ class DatabaseHelper {
             'NextReviewDate': nextDate,
             'LastReviewedDate': todayStr,
           },
-          where: 'WordID = ?',
+          where: _whereWordId,
           whereArgs: [wordId],
         );
       }
@@ -1005,7 +1009,7 @@ class DatabaseHelper {
       final rows = await db.query(
         'Users',
         columns: ['DailyWordLimit'],
-        where: 'UserID = ?',
+        where: _whereUserId,
         whereArgs: [userId],
         limit: 1,
       );
@@ -1022,7 +1026,7 @@ class DatabaseHelper {
       await db.update(
         'Users',
         {'DailyWordLimit': count},
-        where: 'UserID = ?',
+        where: _whereUserId,
         whereArgs: [userId],
       );
       return true;

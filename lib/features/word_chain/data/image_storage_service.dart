@@ -24,7 +24,7 @@ class ImageStorageService {
         await file.writeAsBytes(byteData.buffer.asUint8List());
         return file.path;
       } catch (_) {
-        throw ImageDownloadException('Demo görsel yüklenemedi');
+        throw const ImageDownloadException('Demo görsel yüklenemedi');
       }
     }
 
@@ -37,9 +37,9 @@ class ImageStorageService {
     try {
       response = await http.get(url).timeout(_timeout);
     } on TimeoutException {
-      throw TimeoutAppException('Görsel indirme zaman aşımına uğradı');
+      throw const TimeoutAppException('Görsel indirme zaman aşımına uğradı');
     } on SocketException {
-      throw NetworkException('İnternet bağlantısı yok');
+      throw const NetworkException('İnternet bağlantısı yok');
     } catch (e) {
       throw NetworkException('Görsel indirme hatası: $e');
     }
