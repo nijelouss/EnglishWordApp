@@ -26,6 +26,12 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
+      - name: Create .env for tests
+        run: |
+          echo "DEMO_MODE=false" > .env
+          echo "GEMINI_API_KEY=" >> .env
+          echo "GROQ_API_KEY=" >> .env
+
       - name: Run Tests with Coverage
         run: flutter test --coverage
 
