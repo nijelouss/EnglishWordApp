@@ -12,10 +12,10 @@
 
 ## 👥 1. Ekip Bilgileri
 
-| İsim | Öğrenci No | Rol |
-|---|:---:|---|
-| Burak Arap | 242802071 | Backend + Koordinasyon |
-| Didem Deniz Demiralp | 242802044 | Frontend |
+| İsim | Rol |
+|---|---|
+| Burak Arap | Backend + Koordinasyon |
+| Didem Deniz Demiralp | Frontend |
 
 ---
 
@@ -49,7 +49,7 @@
 
 ## 👨‍💻 3. Ekip Üyeleri ve Katkıları
 
-### Burak Arap — 242802071 — Backend & Sistem Geliştirici
+### Burak Arap — Backend & Sistem Geliştirici
 
 **Sorumluluk alanı:** Veritabanı tasarımı, Leitner algoritması, Wordle engine, AI entegrasyonları, tema sistemi, proje koordinasyonu.
 
@@ -94,7 +94,7 @@
 
 ---
 
-### Didem Deniz Demiralp — 242802044 — Frontend Geliştirici
+### Didem Deniz Demiralp — Frontend Geliştirici
 
 **Sorumluluk alanı:** Auth ekranları, ana menü, kelime ekleme, proje yönetim aracı, tasarım kararları.
 

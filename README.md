@@ -190,10 +190,10 @@ flutter run
 
 ## 👥 Ekip
 
-| İsim | Öğrenci No | Rol | Katkı |
-|---|:---:|---|---|
-| Burak Arap | 242802071 | Backend + Koordinasyon | Veritabanı, Leitner sistemi, Wordle engine, hikaye backend, tema sistemi |
-| Didem Deniz Demiralp | 242802044 | Frontend | Auth ekranları, ana menü, kelime ekleme UI |
+| İsim | Rol | Katkı |
+|---|---|---|
+| Burak Arap | Backend + Koordinasyon | Veritabanı, Leitner sistemi, Wordle engine, hikaye backend, tema sistemi |
+| Didem Deniz Demiralp | Frontend | Auth ekranları, ana menü, kelime ekleme UI |
 
 Detaylı ekip beyanı için [ekip-beyani.md](docs/ekip-beyani.md) dosyasına bakınız.
 
