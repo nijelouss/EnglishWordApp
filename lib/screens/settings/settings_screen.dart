@@ -52,16 +52,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final success = await DatabaseHelper.instance
         .setDailyNewWordCount(widget.userId, count);
     if (!mounted) return;
-    if (success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Ayarlar kaydedildi')),
-      );
-      Navigator.pop(context);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Kayıt sırasında hata oluştu')),
-      );
-    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(success ? 'Ayarlar kaydedildi ✓' : 'Kayıt sırasında hata oluştu'),
+      ),
+    );
   }
 
   String? _validatePasswordChange(String old, String newPass, String conf) {
@@ -176,6 +171,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  // ── Hesabı Sil ──────────────────────────────────────────────────
+  void _showDeleteAccountDialog() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Hesabı Sil'),
+        content: const Text(
+          'Hesabın ve tüm verilerin (kelimeler, klasörler, hikâyeler) '
+          'kalıcı olarak silinecek.\n\nBu işlem geri alınamaz. Devam etmek istiyor musun?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Vazgeç'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
+            onPressed: () async {
+              Navigator.pop(ctx);
+              final success =
+                  await DatabaseHelper.instance.deleteUser(widget.userId);
+              if (!mounted) return;
+              if (success) {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false,
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Hesap silinemedi, tekrar dene')),
+                );
+              }
+            },
+            child: const Text('Hesabı Sil'),
+          ),
+        ],
+      ),
+    );
+  }
+
   // ── Çıkış Yap ───────────────────────────────────────────────────
   void _showLogoutDialog() {
     showDialog(
@@ -271,14 +310,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Her gün sınavda kaç yeni kelime gösterilsin?',
+                    Text('Günlük quizde toplam kaç soru gösterilsin?',
                         style: tt.bodyMedium),
                     const SizedBox(height: 12),
                     TextField(
                       controller: _dailyCountController,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
-                        labelText: 'Yeni Kelime Sayısı (1–50)',
+                        labelText: 'Günlük Soru Sayısı (1–50)',
                         border: OutlineInputBorder(),
                       ),
                     ),
@@ -346,12 +385,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Divider(height: 1, indent: 16, endIndent: 16,
                       color: cs.outlineVariant),
                   ListTile(
-                    leading:
-                        Icon(Icons.logout, color: cs.error),
+                    leading: Icon(Icons.logout, color: cs.error),
                     title: Text(_logoutLabel,
                         style: TextStyle(color: cs.error)),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: _showLogoutDialog,
+                  ),
+                  Divider(height: 1, indent: 16, endIndent: 16,
+                      color: cs.outlineVariant),
+                  ListTile(
+                    leading: Icon(Icons.person_remove_outlined, color: cs.error),
+                    title: Text('Hesabı Sil',
+                        style: TextStyle(color: cs.error)),
+                    subtitle: const Text('Tüm veriler kalıcı olarak silinir'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: _showDeleteAccountDialog,
                   ),
                 ],
               ),

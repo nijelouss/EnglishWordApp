@@ -1,54 +1,51 @@
-# Öğrenci Beyanı
+# Ekip Beyanı
 
-Bu belge, **EnGame** projesinin hocaya teslim öncesi resmi öğrenci 
-beyanıdır. İki ana bölümden oluşur:
-
-1. **İsterler Beyanı** — Hocanın belirlediği modüllerin gerçekleştirilme 
-   durumu (proje gereksinim dökümanına göre)
-2. **Ekip Üyeleri ve Katkıları** — Her ekip üyesinin somut katkısı
+Bu belge, **EnGame** projesinin hocaya teslim öncesi resmi öğrenci beyanıdır.
 
 ---
 
-## 1. İsterler Beyanı
+## 1. Ekip Bilgileri
 
-Aşağıdaki tablo, proje gereksinim dökümanında talep edilen modüllerin 
-uygulamada gerçekleştirilip gerçekleştirilmediğini gösterir.
+| İsim | Öğrenci No | Rol |
+|---|:---:|---|
+| Burak Arap | 242802071 | Backend + Koordinasyon |
+| Didem Deniz Demiralp | 242802044 | Frontend |
+
+---
+
+## 2. İsterler Beyanı
 
 | İsterler Gerçekleştirildi | Öğrenci Beyanı |
-|---|---|
+|---|:---:|
 | Kullanıcı Kayıt Modülü hazırladığınız yazılımda var mı? | **Evet** |
 | Kelime ekleme modülü yazılımda var mı? | **Evet** |
 | Kelime sorgulama modülü (test modülü) hazırladığınız yazılımda var mı? | **Evet** |
 | Kelime sıklığı değiştirme Modülü hazırladığınız yazılımda var mı? | **Evet** |
 | Analiz Rapor Modülü hazırladığınız yazılımda var mı? | **Evet** |
-| Bulmaca Modülü (Wordle) | **Evet** |
-| LLM Modülü (Word Chain) | **Evet** |
+| Bulmaca Modülü (Wordle) yazılımda var mı? | **Evet** |
+| LLM Modülü (Word Chain) yazılımda var mı? | **Evet** |
 
 ### Bonus
 
 | Özellik | Durum |
-|---|---|
-| APK uzantısı ile mobil uygulama (+5 puan) | **Evet** ✅ |
+|---|:---:|
+| APK uzantısı ile mobil uygulama | **Evet** ✅ |
 
-### Opsiyonel olarak eklenen özellikler
-
-Hocanın puansız olarak önerdiği opsiyonel özelliklerden uygulamaya 
-eklenenler:
+### Opsiyonel Eklenen Özellikler
 
 | Opsiyonel Özellik | Durum |
-|---|---|
+|---|:---:|
 | Anlık Doğru ve Hatalı Soruları Görme | **Evet** ✅ |
 | Soruların Şıkları Rastgele Değişsin | **Evet** ✅ |
 | Her kelime için AI ile görsel oluşturulabilsin (Story 7'de uygulandı) | **Evet** ✅ |
 
 ---
 
-## 2. Ekip Üyeleri ve Katkıları
+## 3. Ekip Üyeleri ve Katkıları
 
-### Burak Arap — Backend & Sistem Geliştirici
+### Burak Arap — 242802071 — Backend & Sistem Geliştirici
 
-**Sorumluluk alanı:** Veritabanı tasarımı, Leitner algoritması, 
-Wordle engine, AI entegrasyonları, tema sistemi, proje koordinasyonu.
+**Sorumluluk alanı:** Veritabanı tasarımı, Leitner algoritması, Wordle engine, AI entegrasyonları, tema sistemi, proje koordinasyonu.
 
 **Yapılan çalışmalar:**
 
@@ -68,15 +65,14 @@ Wordle engine, AI entegrasyonları, tema sistemi, proje koordinasyonu.
   - Deterministik quiz sıralama
 
 - **AI Entegrasyonu (Story 7)**
-  - Google Gemini API entegrasyonu (metin üretimi)
+  - Groq API entegrasyonu (metin üretimi)
   - Pollinations.ai görsel üretimi servisi
   - Demo modu fallback
 
 - **UI / Tema Sistemi**
   - Material 3 + Indigo seed color
   - Light + Dark mode (otomatik sistem ayarına uyum)
-  - Poppins font (google_fonts)
-  - SlideFadePageRoute, AnimatedPressButton
+  - Poppins font, SlideFadePageRoute, AnimatedPressButton
   - EngameLogo widget, Splash screen, App icon
 
 - **Ekranlar**
@@ -90,14 +86,13 @@ Wordle engine, AI entegrasyonları, tema sistemi, proje koordinasyonu.
 - **Koordinasyon**
   - Mimari kararlar ve bug tespiti
   - Kod review ve test
-  - README + Wiki dökümantasyonu
+  - README + ekip beyanı dökümantasyonu
 
 ---
 
-### Didem Deniz Demiralp — Frontend Geliştirici
+### Didem Deniz Demiralp — 242802044 — Frontend Geliştirici
 
-**Sorumluluk alanı:** Auth ekranları, ana menü, kelime ekleme, 
-proje yönetim aracı, tasarım kararları.
+**Sorumluluk alanı:** Auth ekranları, ana menü, kelime ekleme, proje yönetim aracı, tasarım kararları.
 
 **Yapılan çalışmalar:**
 
@@ -127,22 +122,19 @@ proje yönetim aracı, tasarım kararları.
 
 ---
 
-## 3. Ortak Çalışmalar
+## 4. Ortak Çalışmalar
 
 - User Story analizleri ve sprint planlama
 - Trello üzerinden iş takibi
 - Kod review ve test süreçleri
 - Bug raporlama ve çözüm tartışmaları
-- Sunum hazırlığı ve demo videosu çekimi
-- Teslim süreci
+- Demo videosu çekimi ve teslim süreci
 
 ---
 
-## 4. Çalışma Yöntemi
+## 5. Çalışma Yöntemi
 
 - **Metodoloji:** Scrum
 - **Proje takip aracı:** Trello
 - **Versiyon kontrol:** Git + GitHub
 - **İletişim:** Yüz yüze + WhatsApp + ortak Trello board
-
-İş bölümü esnek tutulmuş, ihtiyaca göre üyeler birbirine destek olmuştur.

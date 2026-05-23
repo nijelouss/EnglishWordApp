@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:english_word_app/database/database_helper.dart';
-import 'package:english_word_app/core/engame_logo.dart';
 import 'package:english_word_app/core/auth_background.dart';
 
 enum _ResetStage { username, question, newPassword }
@@ -122,7 +121,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 32),
-            const Center(child: EngameLogo(size: 64)),
+            Center(
+              child: Image.asset(
+                'assets/icon/logo.png',
+                width: MediaQuery.of(context).size.width * 0.20,
+                height: MediaQuery.of(context).size.width * 0.20,
+              ),
+            ),
             const SizedBox(height: 12),
             Center(
               child: Text(

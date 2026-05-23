@@ -40,13 +40,10 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const SizedBox(height: 48),
                 Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(24),
-                    child: Image.asset(
-                      'assets/icon/engame_icon.png',
-                      width: 100,
-                      height: 100,
-                    ),
+                  child: Image.asset(
+                    'assets/icon/logo.png',
+                    width: MediaQuery.of(context).size.width * 0.20,
+                    height: MediaQuery.of(context).size.width * 0.20,
                   ),
                 ),
                 const SizedBox(height: 16),

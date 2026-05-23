@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../database/database_helper.dart';
-import '../../core/engame_logo.dart';
 import '../../core/auth_background.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -112,7 +111,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 32),
-                const Center(child: EngameLogo(size: 64)),
+                Center(
+                  child: Image.asset(
+                    'assets/icon/logo.png',
+                    width: MediaQuery.of(context).size.width * 0.20,
+                    height: MediaQuery.of(context).size.width * 0.20,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 Center(
                   child: Text(
@@ -162,12 +167,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 24),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedQuestion,
+                  isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: 'Güvenlik Sorusu',
                     border: OutlineInputBorder(),
                   ),
                   items: _questions
-                      .map((q) => DropdownMenuItem(value: q, child: Text(q, overflow: TextOverflow.ellipsis)))
+                      .map((q) => DropdownMenuItem(
+                            value: q,
+                            child: Text(
+                              q,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ),
+                          ))
+                      .toList(),
+                  selectedItemBuilder: (context) => _questions
+                      .map((q) => Text(
+                            q,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                          ))
                       .toList(),
                   onChanged: (val) => setState(() => _selectedQuestion = val),
                 ),

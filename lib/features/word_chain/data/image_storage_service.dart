@@ -10,7 +10,7 @@ import 'package:english_word_app/core/app_config.dart';
 import 'package:english_word_app/core/exceptions.dart';
 
 class ImageStorageService {
-  static const _timeout = Duration(seconds: 10);
+  static const _timeout = Duration(seconds: 60);
 
   Future<String?> downloadAndSave(String imagePrompt, {bool? demoMode}) async {
     final useDemo = demoMode ?? AppConfig.isDemoMode;

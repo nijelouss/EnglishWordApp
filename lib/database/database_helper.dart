@@ -420,6 +420,22 @@ class DatabaseHelper {
     }
   }
 
+  /// Kullanıcı hesabını ve tüm verilerini kalıcı olarak siler.
+  /// Folders → Words → WordSamples CASCADE ile silinir; Stories ayrıca temizlenir.
+  Future<bool> deleteUser(int userId) async {
+    try {
+      final db = await database;
+      await db.transaction((txn) async {
+        await txn.delete('Stories');
+        await txn.delete('Folders', where: _whereUserId, whereArgs: [userId]);
+        await txn.delete('Users',   where: _whereUserId, whereArgs: [userId]);
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// E-posta veya kullanıcı adıyla giriş. Başarıda [userId, userName] döner.
   Future<({int userId, String userName})?> loginUser(
     String emailOrUsername,
@@ -585,16 +601,17 @@ class DatabaseHelper {
   // LEİTNER ALGORİTMASI
   // ─────────────────────────────────────────────
 
-  /// Günlük quiz listesini iki gruptan oluşturur:
-  ///   1. Vadesi gelmiş kelimeler (daha önce görülmüş, NextReviewDate <= bugün).
-  ///   2. Kullanıcının [DailyWordLimit] değeri kadar hiç görülmemiş yeni kelime.
+  /// Günlük quiz listesini iki gruptan oluşturur.
+  /// Toplam soru sayısı kullanıcının [DailyWordLimit] değeriyle kısıtlanır.
+  ///   1. Önce vadesi gelmiş kelimeler (en eskiden yeniye), limite kadar.
+  ///   2. Kalan kontenjanı hiç görülmemiş yeni kelimelerle doldurur.
   /// IsLearned = 1 olanlar her iki gruptan da kesinlikle dışlanır.
   Future<List<Map<String, dynamic>>> getDailyQuizWords(int userId) async {
     try {
       final db    = await instance.database;
       final today = DateTime.now().toIso8601String().substring(0, 10);
 
-      // Kullanıcının günlük yeni kelime limitini oku (yoksa varsayılan 10).
+      // Kullanıcının günlük toplam soru limitini oku (yoksa varsayılan 10).
       final userRow = await db.query(
         'Users',
         columns: ['DailyWordLimit'],
@@ -605,7 +622,7 @@ class DatabaseHelper {
       final dailyLimit =
           userRow.isEmpty ? 10 : ((userRow.first['DailyWordLimit'] as int?) ?? 10);
 
-      // 1. Grup: vadesi gelmiş, daha önce en az bir kez görülmüş kelimeler.
+      // 1. Grup: vadesi gelmiş kelimeler — toplam limite kadar.
       final dueWords = await db.rawQuery(
         '''
         SELECT w.WordID, w.EngWordName, w.TurWordName,
@@ -619,27 +636,31 @@ class DatabaseHelper {
           AND  w.LastReviewedDate IS NOT NULL
           AND  w.NextReviewDate   <= ?
         ORDER BY w.NextReviewDate ASC, w.LeitnerLevel ASC, w.WordID ASC
-        ''',
-        [userId, today],
-      );
-
-      // 2. Grup: hiç görülmemiş yeni kelimeler, günlük limite kadar.
-      final newWords = await db.rawQuery(
-        '''
-        SELECT w.WordID, w.EngWordName, w.TurWordName,
-               w.LeitnerLevel, w.IsLearned, w.NextReviewDate, w.LastReviewedDate,
-               ws.EngSample
-        FROM   Words   w
-        INNER JOIN Folders      f  ON f.FolderID  = w.FolderID
-        LEFT  JOIN WordSamples  ws ON ws.WordID    = w.WordID
-        WHERE  f.UserID           = ?
-          AND  w.IsLearned        = 0
-          AND  w.LastReviewedDate IS NULL
-        ORDER BY w.CreatedAt ASC, w.WordID ASC
         LIMIT ?
         ''',
-        [userId, dailyLimit],
+        [userId, today, dailyLimit],
       );
+
+      // 2. Grup: kalan kontenjanı yeni kelimelerle doldur.
+      final remaining = dailyLimit - dueWords.length;
+      final newWords = remaining > 0
+          ? await db.rawQuery(
+              '''
+              SELECT w.WordID, w.EngWordName, w.TurWordName,
+                     w.LeitnerLevel, w.IsLearned, w.NextReviewDate, w.LastReviewedDate,
+                     ws.EngSample
+              FROM   Words   w
+              INNER JOIN Folders      f  ON f.FolderID  = w.FolderID
+              LEFT  JOIN WordSamples  ws ON ws.WordID    = w.WordID
+              WHERE  f.UserID           = ?
+                AND  w.IsLearned        = 0
+                AND  w.LastReviewedDate IS NULL
+              ORDER BY w.CreatedAt ASC, w.WordID ASC
+              LIMIT ?
+              ''',
+              [userId, remaining],
+            )
+          : <Map<String, dynamic>>[];
 
       return [...dueWords, ...newWords];
     } catch (_) {

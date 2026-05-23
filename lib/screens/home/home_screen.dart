@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:english_word_app/screens/auth/login_screen.dart';
 import 'package:english_word_app/features/word_chain/screens/word_selection_screen.dart';
 import 'package:english_word_app/screens/word/add_word_screen.dart';
 import 'package:english_word_app/screens/settings/settings_screen.dart';
@@ -64,14 +63,6 @@ class _HomeScreenState extends State<HomeScreen>
     });
   }
 
-  void _logout() {
-    Navigator.pushAndRemoveUntil(
-      context,
-      SlideFadePageRoute(page: const LoginScreen()),
-      (route) => false,
-    );
-  }
-
   int get _successRate =>
       _totalWords == 0 ? 0 : ((_activeWords / _totalWords) * 100).round();
 
@@ -130,11 +121,6 @@ class _HomeScreenState extends State<HomeScreen>
                                 ),
                               ],
                             ),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.logout),
-                            color: cs.onPrimary,
-                            onPressed: _logout,
                           ),
                         ],
                       ),
