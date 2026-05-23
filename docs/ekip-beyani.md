@@ -1,10 +1,16 @@
-# Ekip Beyanı
+<p align="center">
+  <img src="screenshots/logo.png" width="80" alt="engame logo"/>
+</p>
 
-Bu belge, **EnGame** projesinin hocaya teslim öncesi resmi öğrenci beyanıdır.
+<h1 align="center">EnGame — Ekip Beyanı</h1>
+
+<p align="center">
+  <em>Hocaya teslim öncesi resmi öğrenci beyanı</em>
+</p>
 
 ---
 
-## 1. Ekip Bilgileri
+## 👥 1. Ekip Bilgileri
 
 | İsim | Öğrenci No | Rol |
 |---|:---:|---|
@@ -13,80 +19,78 @@ Bu belge, **EnGame** projesinin hocaya teslim öncesi resmi öğrenci beyanıdı
 
 ---
 
-## 2. İsterler Beyanı
+## ✅ 2. İsterler Beyanı
 
-| İsterler Gerçekleştirildi | Öğrenci Beyanı |
+| Gerçekleştirilen İster | Durum |
 |---|:---:|
-| Kullanıcı Kayıt Modülü hazırladığınız yazılımda var mı? | **Evet** |
-| Kelime ekleme modülü yazılımda var mı? | **Evet** |
-| Kelime sorgulama modülü (test modülü) hazırladığınız yazılımda var mı? | **Evet** |
-| Kelime sıklığı değiştirme Modülü hazırladığınız yazılımda var mı? | **Evet** |
-| Analiz Rapor Modülü hazırladığınız yazılımda var mı? | **Evet** |
-| Bulmaca Modülü (Wordle) yazılımda var mı? | **Evet** |
-| LLM Modülü (Word Chain) yazılımda var mı? | **Evet** |
+| Kullanıcı Kayıt Modülü | ✅ Evet |
+| Kelime Ekleme Modülü | ✅ Evet |
+| Kelime Sorgulama Modülü (Test / Quiz) | ✅ Evet |
+| Kelime Sıklığı Değiştirme Modülü | ✅ Evet |
+| Analiz Rapor Modülü | ✅ Evet |
+| Bulmaca Modülü (Wordle) | ✅ Evet |
+| LLM Modülü (Word Chain) | ✅ Evet |
 
-### Bonus
+### 🎁 Bonus
 
 | Özellik | Durum |
 |---|:---:|
-| APK uzantısı ile mobil uygulama | **Evet** ✅ |
+| APK uzantısı ile mobil uygulama | ✅ Evet |
 
-### Opsiyonel Eklenen Özellikler
+### ➕ Opsiyonel Eklenen Özellikler
 
 | Opsiyonel Özellik | Durum |
 |---|:---:|
-| Anlık Doğru ve Hatalı Soruları Görme | **Evet** ✅ |
-| Soruların Şıkları Rastgele Değişsin | **Evet** ✅ |
-| Her kelime için AI ile görsel oluşturulabilsin (Story 7'de uygulandı) | **Evet** ✅ |
+| Anlık doğru/hatalı soruları görme | ✅ Evet |
+| Soru şıklarının rastgele değişmesi | ✅ Evet |
+| Her kelime için AI görsel üretimi (Story 7) | ✅ Evet |
 
 ---
 
-## 3. Ekip Üyeleri ve Katkıları
+## 👨‍💻 3. Ekip Üyeleri ve Katkıları
 
 ### Burak Arap — 242802071 — Backend & Sistem Geliştirici
 
 **Sorumluluk alanı:** Veritabanı tasarımı, Leitner algoritması, Wordle engine, AI entegrasyonları, tema sistemi, proje koordinasyonu.
 
-**Yapılan çalışmalar:**
+#### 🗄️ Veritabanı (SQLite)
+- 5 tablolu şema tasarımı (Users, Folders, Words, WordSamples, Stories)
+- `DatabaseHelper` Singleton sınıfı — tüm CRUD operasyonları
+- Migration sistemi (v1 → v5)
 
-- **Veritabanı (SQLite)**
-  - 5 tablolu şema tasarımı (Users, Folders, Words, WordSamples, Stories)
-  - DatabaseHelper Singleton sınıfı (tüm CRUD operasyonları)
-  - Migration sistemi (v1 → v5)
+#### 🔐 Güvenlik
+- SHA-256 şifre hash'leme (`crypto` paketi)
+- Güvenlik sorusu sistemi ile şifre sıfırlama
+- Eski şifre doğrulamalı şifre değiştirme
 
-- **Güvenlik**
-  - SHA-256 şifre hash'leme (crypto paketi)
-  - Güvenlik sorusu sistemi ile şifre sıfırlama
-  - Eski şifre doğrulamalı şifre değiştirme
+#### 🧠 Algoritmalar
+- Leitner Sistemi (6 seviye, aralıklı tekrar)
+- Wordle Engine (duplicate letter logic destekli)
+- Deterministik quiz sıralama
 
-- **Algoritmalar**
-  - Leitner Sistemi (6 seviye, aralıklı tekrar)
-  - Wordle Engine (duplicate letter logic destekli)
-  - Deterministik quiz sıralama
+#### 🤖 AI Entegrasyonu (Story 7)
+- Groq API entegrasyonu (metin üretimi)
+- Pollinations.ai görsel üretimi servisi
+- Demo modu fallback
 
-- **AI Entegrasyonu (Story 7)**
-  - Groq API entegrasyonu (metin üretimi)
-  - Pollinations.ai görsel üretimi servisi
-  - Demo modu fallback
+#### 🎨 UI / Tema Sistemi
+- Material 3 + Indigo seed color
+- Light + Dark mode (otomatik sistem ayarına uyum)
+- Poppins font, `SlideFadePageRoute`, `AnimatedPressButton`
+- `EngameLogo` widget, Splash screen, App icon
 
-- **UI / Tema Sistemi**
-  - Material 3 + Indigo seed color
-  - Light + Dark mode (otomatik sistem ayarına uyum)
-  - Poppins font, SlideFadePageRoute, AnimatedPressButton
-  - EngameLogo widget, Splash screen, App icon
+#### 📱 Ekranlar
+- Quiz ekranı (Klasik + Çoktan Seçmeli mod)
+- Wordle ekranı
+- Analiz ekranı (bar chart, line chart, PDF rapor)
+- Ayarlar ekranı (Hesap / Öğrenme / Uygulama bölümleri)
+- Şifremi Unuttum ekranı
+- Story 7 / AI Hikaye ekranları (Kelime Seçimi, Hikaye Sonuç, Geçmiş)
 
-- **Ekranlar**
-  - Quiz ekranı (Klasik + Çoktan Seçmeli mod)
-  - Wordle ekranı
-  - Analiz ekranı (bar chart, line chart, PDF rapor)
-  - Ayarlar ekranı (Hesap / Öğrenme / Uygulama bölümleri)
-  - Şifremi Unuttum ekranı
-  - Story 7 / AI Hikaye ekranları (Kelime Seçimi, Hikaye Sonuç, Geçmiş)
-
-- **Koordinasyon**
-  - Mimari kararlar ve bug tespiti
-  - Kod review ve test
-  - README + ekip beyanı dökümantasyonu
+#### 🗂️ Koordinasyon
+- Mimari kararlar ve bug tespiti
+- Kod review ve test
+- README + ekip beyanı dökümantasyonu
 
 ---
 
@@ -94,35 +98,33 @@ Bu belge, **EnGame** projesinin hocaya teslim öncesi resmi öğrenci beyanıdı
 
 **Sorumluluk alanı:** Auth ekranları, ana menü, kelime ekleme, proje yönetim aracı, tasarım kararları.
 
-**Yapılan çalışmalar:**
+#### 🔑 Auth Ekranları
+- Login ekranı (form, validasyon, SnackBar feedback)
+- Register ekranı (form yapısı, güvenlik sorusu dropdown'ı)
 
-- **Auth Ekranları**
-  - Login ekranı (form, validasyon, SnackBar feedback)
-  - Register ekranı (form yapısı, güvenlik sorusu dropdown'ı)
+#### 🏠 Ana Menü
+- Home ekranı (6 kartlı grid menü tasarımı)
+- Logout akışı
 
-- **Ana Menü**
-  - Home ekranı (6 kartlı grid menü tasarımı)
-  - Logout akışı
+#### 📝 Kelime Yönetimi
+- Kelime Ekleme ekranı (form alanları, regex validasyonu)
+- İlk taslak UI tasarımı
 
-- **Kelime Yönetimi**
-  - Kelime Ekleme ekranı (form alanları, regex validasyonu)
-  - İlk taslak UI tasarımı
+#### 📋 Proje Yönetimi
+- Trello board kurulumu (kolon yapısı, kart şablonları)
+- Sprint planlama kartları
 
-- **Proje Yönetimi**
-  - Trello board kurulumu (kolon yapısı, kart şablonları)
-  - Sprint planlama kartları
+#### 🎨 Tasarım Kararları
+- Renk paleti seçimi
+- Genel UI/UX değerlendirmeleri
 
-- **Tasarım Kararları**
-  - Renk paleti seçimi
-  - Genel UI/UX değerlendirmeleri
-
-- **Test ve Geri Bildirim**
-  - Kendi yazdığı ekranların manuel test edilmesi
-  - Kullanıcı deneyimi açısından geri bildirim
+#### 🧪 Test ve Geri Bildirim
+- Kendi yazdığı ekranların manuel test edilmesi
+- Kullanıcı deneyimi açısından geri bildirim
 
 ---
 
-## 4. Ortak Çalışmalar
+## 🤝 4. Ortak Çalışmalar
 
 - User Story analizleri ve sprint planlama
 - Trello üzerinden iş takibi
@@ -132,9 +134,12 @@ Bu belge, **EnGame** projesinin hocaya teslim öncesi resmi öğrenci beyanıdı
 
 ---
 
-## 5. Çalışma Yöntemi
+## ⚙️ 5. Çalışma Yöntemi
 
-- **Metodoloji:** Scrum
-- **Proje takip aracı:** Trello
-- **Versiyon kontrol:** Git + GitHub
-- **İletişim:** Yüz yüze + WhatsApp + ortak Trello board
+| Alan | Araç / Yöntem |
+|---|---|
+| Metodoloji | Scrum |
+| Proje takip | Trello |
+| Versiyon kontrol | Git + GitHub |
+| CI/CD | GitHub Actions + SonarCloud |
+| İletişim | Yüz yüze + WhatsApp + Trello |

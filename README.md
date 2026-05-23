@@ -86,7 +86,7 @@ Bir kelimeyi gerçekten öğrenmek için o kelimeyi **6 farklı zaman aralığı
 | 6 | 6. kez | 1 yıl sonra → **Öğrenildi ✓** |
 
 ### Günlük Sınav
-Bugün tekrar zamanı gelen kelimeler otomatik olarak listelenir. Günlük yeni kelime sayısı Ayarlar ekranından değiştirilebilir (varsayılan: 10). İki sınav modu vardır:
+Bugün tekrar zamanı gelen kelimeler otomatik olarak listelenir. Günlük toplam soru sayısı Ayarlar ekranından değiştirilebilir (varsayılan: 10). İki sınav modu vardır:
 
 - **Klasik Mod** — Kelimeyi göster → "Bildim" veya "Bilemedim" işaretle
 - **Çoktan Seçmeli Mod** — 4 şıktan doğru karşılığı seç (1 doğru + 3 rastgele yanlış)
@@ -103,7 +103,7 @@ Kelime listenden birkaç kelime seçip LLM'e gönderiyorsun; model bu kelimeleri
 Grafikler aracılığıyla kelime öğrenme hızı, sınav başarı oranı ve Leitner kutularındaki dağılım görüntülenebilir. Rapor PDF olarak dışa aktarılabilir.
 
 ### Ayarlar
-Günlük yeni kelime limiti, uygulama teması ve hesap yönetimi bu ekrandan yapılır.
+Günlük soru limiti, uygulama teması (açık/koyu/sistem) ve hesap yönetimi (şifre değiştirme, veri sıfırlama, hesap silme) bu ekrandan yapılır.
 
 ---
 
@@ -185,8 +185,6 @@ flutter run
 ```
 
 > API anahtarı olmadan uygulama çalışır; yalnızca hikaye üretme özelliği devre dışı kalır.
-
----
 
 ---
 
